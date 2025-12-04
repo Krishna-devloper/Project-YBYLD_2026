@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>GeoAIDAR - Demo</title></head>
+  <body>
+    <h1>GeoAIDAR - Frontend Placeholder</h1>
+    <p>Click to test flood prediction API</p>
+    <button id="btn">Get Risk Score</button>
+    <pre id="out"></pre>
+    <script>
+    document.getElementById('btn').onclick = async () => {
+      const res = await fetch('/predict/flood?lat=26.449&lon=80.340');
+      const data = await res.json();
+      document.getElementById('out').innerText = JSON.stringify(data, null, 2);
+    };
+    </script>
+  </body>
+</html>
